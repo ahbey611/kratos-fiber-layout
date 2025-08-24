@@ -166,7 +166,7 @@ This project follows a **Clean Architecture** pattern with Domain-Driven Design 
 
     ```sql
     -- Create "greetings" table
-    CREATE TABLE "greetings" (
+    CREATE TABLE public.greetings (
         "id" uuid NOT NULL DEFAULT gen_random_uuid(),
         "message" character varying NOT NULL,
         "created_at" timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
