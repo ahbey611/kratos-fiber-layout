@@ -1,0 +1,39 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      # "postgres://postgres:123456@localhost:5432/kratos_fiber_layout?sslmode=disable&search_path=public"
+      POSTGRES_DB: kratos_fiber_layout
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    volumes:
+      - ./docker-data/kratos-fiber-layout/postgresql:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - kratos-fiber-layout-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kratos_fiber_layout"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    command: ["redis-server", "--requirepass", "123456"]
+    volumes:
+      - ./docker-data/kratos-fiber-layout/redis:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - kratos-fiber-layout-network
+
+volumes:
+  redis_data:
+  postgresql_data:
+
+networks:
+  kratos-fiber-layout-network:
